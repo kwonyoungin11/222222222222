@@ -287,6 +287,4 @@ class TrenchLayoutAlgorithm(QgsProcessingAlgorithm):
             return {self.OUTPUT_TRENCH: str(output_path)}
         finally:
             tpi_dataset = None
-            slope_dataset = None
-            output_dataset = None
             zones_dataset = None

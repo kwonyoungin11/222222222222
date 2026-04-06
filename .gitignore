@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.aux.xml
+.omx/
+output/
+*.tif
+!paleo_archaeology_plugin/data/*.json

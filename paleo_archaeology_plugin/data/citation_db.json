@@ -3,166 +3,99 @@
     {
       "id": "rule_001",
       "conditions": {
-        "slope": {
-          "lte": 5
-        },
-        "tpi": {
-          "gte": -0.5,
-          "lte": 0.5
-        },
-        "water_distance": {
-          "lte": 150
-        },
-        "aspect": null
+        "slope_min": 3,
+        "slope_max": 8,
+        "water_distance_max": 300,
+        "tpi": "positive"
       },
-      "label": "완경사 수변 입지",
+      "label": "완경사 수변 구릉 입지",
       "citation": "Kim & Ahn 2023",
       "doi": "10.1111/arcm.12856",
-      "case_site": "완경사 하천 인접 선사 유적 사례",
-      "sentence": "완만한 경사이면서 수계에 인접한 지점은 선사시대 점유 가능성이 높은 입지로 해석할 수 있다 (Kim & Ahn 2023)."
+      "case_site": "보성강 청동기",
+      "sentence": "경사 3~8도이면서 수계에서 300m 이내이고 TPI가 양수인 지점은 보성강 청동기 유적과 유사한 선사 입지로 해석할 수 있다."
     },
     {
       "id": "rule_002",
       "conditions": {
-        "slope": {
-          "lte": 8
-        },
-        "tpi": {
-          "gte": 0,
-          "lte": 1
-        },
-        "water_distance": {
-          "lte": 400
-        },
-        "aspect": {
-          "gte": 135,
-          "lte": 225
-        }
+        "slope_max": 5,
+        "tpi": "positive",
+        "aspect_min": 135,
+        "aspect_max": 225
       },
       "label": "남향 완경사 입지",
       "citation": "Vogel 2016",
       "doi": "10.1002/gea.21560",
-      "case_site": "남사면 구릉지 선사 정착 사례",
-      "sentence": "남향의 완만한 사면은 일사량과 거주 편의성 측면에서 선호된 입지로 해석된다 (Vogel 2016)."
+      "case_site": "남향 구릉 정착지",
+      "sentence": "경사 5도 미만의 남향 사면에서 TPI가 양수로 나타나면 남향 완경사 정착지 모델에 부합하는 입지로 볼 수 있다."
     },
     {
       "id": "rule_003",
       "conditions": {
-        "slope": {
-          "lte": 15
-        },
-        "tpi": {
-          "gte": 0.8
-        },
-        "water_distance": {
-          "lte": 600
-        },
-        "aspect": null
+        "tpi": "strongly_positive",
+        "slope_max": 15
       },
-      "label": "돌출 지형 입지",
+      "label": "돌출 지형 우세 입지",
       "citation": "Schneider 2017",
       "doi": "10.1002/arp.1571",
-      "case_site": "능선·구릉 정상부 선사 유적 사례",
-      "sentence": "주변보다 두드러진 지형은 조망과 이동 통제 측면에서 선사 입지 선택에 유리하게 작용할 수 있다 (Schneider 2017)."
+      "case_site": "능선 정상부 유적",
+      "sentence": "TPI가 강한 양수이고 경사가 15도 미만이면 주변보다 돌출된 지형을 선호한 선사 입지 가능성이 높다."
     },
     {
       "id": "rule_004",
       "conditions": {
-        "slope": {
-          "lte": 12
-        },
-        "tpi": {
-          "gte": -0.3,
-          "lte": 0.8
-        },
-        "water_distance": {
-          "gte": 50,
-          "lte": 300
-        },
-        "aspect": null
+        "water_distance_min": 50,
+        "water_distance_max": 300
       },
-      "label": "수계 근접 최적 거리",
+      "label": "최적 수계 접근 거리",
       "citation": "Gyucha 2011",
       "doi": "10.1002/gea.20348",
-      "case_site": "수계 50-300m 범위 선사 유적 사례",
-      "sentence": "수계로부터 50~300m 범위는 자원 접근성과 홍수 회피를 함께 만족하는 선사시대의 적정 입지 범위로 볼 수 있다 (Gyucha 2011)."
+      "case_site": "하천 인접 선사 유적",
+      "sentence": "수계에서 50~300m 범위는 자원 접근성과 범람 회피를 함께 만족하는 선사시대의 적정 거리대로 판단할 수 있다."
     },
     {
       "id": "rule_005",
       "conditions": {
-        "slope": {
-          "lte": 3
-        },
-        "tpi": {
-          "gte": -2,
-          "lte": -0.5
-        },
-        "water_distance": {
-          "lte": 200
-        },
-        "aspect": null
+        "alluvial_zone": true
       },
-      "label": "충적대 입지",
+      "label": "충적대 활동 입지",
       "citation": "Zwertvaegher 2013",
       "doi": "10.1002/gea.21426",
-      "case_site": "하천 충적대 선사 활동 사례",
-      "sentence": "저평하고 충적 성격이 강한 지형은 수자원과 퇴적 환경의 영향 아래 선사 활동 흔적이 집중될 가능성이 있다 (Zwertvaegher 2013)."
+      "case_site": "충적대 선사 활동지",
+      "sentence": "충적대에 해당하는 지점은 퇴적 환경과 수자원 접근성 때문에 선사 활동 흔적이 집중될 가능성이 있다."
     },
     {
       "id": "rule_006",
       "conditions": {
-        "slope": {
-          "gte": 3,
-          "lte": 12
-        },
-        "tpi": {
-          "gte": -0.2,
-          "lte": 0.7
-        },
-        "water_distance": {
-          "lte": 100
-        },
-        "aspect": {
-          "gte": 90,
-          "lte": 270
-        }
+        "slope_min": 3,
+        "slope_max": 10,
+        "water_distance_max": 500
       },
-      "label": "하안 경사 입지",
+      "label": "하천 연접 완사면 입지",
       "citation": "Jon 2023",
       "doi": "10.1111/arcm.12912",
-      "case_site": "하천변 경사면 선사 유적 사례",
-      "sentence": "하천을 향한 완경사 또는 중경사 사면은 접근성과 배수 조건을 함께 확보하는 입지로 해석될 수 있다 (Jon 2023)."
+      "case_site": "하천 연접 선사 유적",
+      "sentence": "경사 3~10도 범위이면서 수계에서 500m 이내인 지점은 하천 연접 완사면 선사 유적 분포와 잘 맞는 입지로 해석된다."
     },
     {
       "id": "rule_007",
       "conditions": {
-        "slope": null,
-        "tpi": null,
-        "water_distance": null,
-        "aspect": null,
-        "nearby_sites": {
-          "gte": 1
-        }
+        "tpi": "positive",
+        "nearby_sites_same_era": true
       },
-      "label": "인접 유적 군집",
+      "label": "동시기 유적 군집 입지",
       "citation": "Jeon 2022",
       "doi": null,
-      "case_site": "동시기 인접 유적군 사례",
-      "sentence": "주변에 동시기 유적이 분포하는 경우 추가 유적의 잠재 가능성도 함께 높아지는 경향이 보고되었다 (Jeon 2022)."
+      "case_site": "동시기 인접 유적군",
+      "sentence": "TPI가 양수이고 주변에 동시기 유적이 확인되면 동일 생활권 내 추가 유적이 분포할 가능성을 우선 검토할 수 있다."
     },
     {
       "id": "rule_default",
-      "conditions": {
-        "slope": null,
-        "tpi": null,
-        "water_distance": null,
-        "aspect": null
-      },
-      "label": "일반 지형 맥락",
+      "conditions": {},
+      "label": "기본 지형 해석",
       "citation": "Legg & Anderton 2010",
       "doi": "10.1002/gea.20335",
-      "case_site": "일반 지형 맥락 적용 사례",
-      "sentence": "특정 조건에 강하게 부합하지 않더라도 지형, 사면향, 수계 접근성을 종합해 기본 잠재도를 해석할 수 있다 (Legg & Anderton 2010)."
+      "case_site": "일반 지형 맥락",
+      "sentence": "특정 규칙에 직접 부합하지 않더라도 사면향, 수계 접근성, 지형 맥락을 종합해 기본 잠재도를 해석한다."
     }
   ]
 }

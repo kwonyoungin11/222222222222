@@ -77,18 +77,55 @@ class HydroAnalysisAlgorithm(QgsProcessingAlgorithm):
         water_distance_path = str(output_dir / "water_distance.tif")
         stream_network_path = str(output_dir / "stream_network.shp")
 
-        feedback.pushInfo("Running SAGA flow accumulation")
-        processing.run(
-            "saga:flowaccumulationtopdown",
-            {
-                "ELEVATION": dem_layer,
-                "FLOW": flow_acc_path,
-                "METHOD": 0,
-            },
-            context=context,
-            feedback=feedback,
-            is_child_algorithm=True,
-        )
+        feedback.pushInfo("Computing flow accumulation (numpy D8)")
+        dem_ds = gdal.Open(dem_layer.source())
+        if dem_ds is None:
+            raise QgsProcessingException("Failed to open DEM with GDAL.")
+        dem_band = dem_ds.GetRasterBand(1)
+        dem_arr = dem_band.ReadAsArray().astype(np.float64)
+        dem_nodata = dem_band.GetNoDataValue()
+        if dem_nodata is not None:
+            dem_arr[dem_arr == dem_nodata] = np.nan
+
+        rows_count, cols_count = dem_arr.shape
+        flow_acc_arr = np.ones((rows_count, cols_count), dtype=np.float32)
+
+        # D8 방향 (행 오프셋, 열 오프셋)
+        neighbors = [(-1, -1), (-1, 0), (-1, 1),
+                     (0, -1),           (0, 1),
+                     (1, -1),  (1, 0),  (1, 1)]
+
+        # 표고 내림차순 정렬
+        flat = dem_arr.flatten()
+        order = np.argsort(-np.nan_to_num(flat, nan=-9999))
+
+        for idx in order:
+            r, c = divmod(int(idx), cols_count)
+            if np.isnan(dem_arr[r, c]):
+                continue
+            # 가장 낮은 이웃 찾기
+            min_elev = dem_arr[r, c]
+            min_r, min_c = -1, -1
+            for dr, dc in neighbors:
+                nr, nc = r + dr, c + dc
+                if 0 <= nr < rows_count and 0 <= nc < cols_count:
+                    if not np.isnan(dem_arr[nr, nc]) and dem_arr[nr, nc] < min_elev:
+                        min_elev = dem_arr[nr, nc]
+                        min_r, min_c = nr, nc
+            if min_r >= 0:
+                flow_acc_arr[min_r, min_c] += flow_acc_arr[r, c]
+
+        # 유량 축적 래스터 저장
+        driver_fa = gdal.GetDriverByName("GTiff")
+        fa_ds = driver_fa.Create(flow_acc_path, cols_count, rows_count, 1, gdal.GDT_Float32)
+        fa_ds.SetGeoTransform(dem_ds.GetGeoTransform())
+        fa_ds.SetProjection(dem_ds.GetProjection())
+        fa_ds.GetRasterBand(1).WriteArray(flow_acc_arr)
+        fa_ds.GetRasterBand(1).SetNoDataValue(-9999)
+        fa_ds.FlushCache()
+        fa_ds = None
+        dem_ds = None
+        feedback.pushInfo(f"Flow accumulation complete. Max: {np.nanmax(flow_acc_arr):.0f}")
         feedback.setProgress(25)
 
         if feedback.isCanceled():
@@ -97,8 +134,6 @@ class HydroAnalysisAlgorithm(QgsProcessingAlgorithm):
         feedback.pushInfo("Computing 95th percentile stream threshold")
         dem_ds = gdal.Open(dem_layer.source())
         flow_ds = gdal.Open(flow_acc_path)
-        if dem_ds is None:
-            raise QgsProcessingException("Failed to open the input DEM with GDAL.")
         if flow_ds is None:
             raise QgsProcessingException("Failed to open the flow accumulation raster with GDAL.")
 

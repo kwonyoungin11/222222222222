@@ -1,7 +1,6 @@
 import numpy as np
-import pytest
 from paleo_archaeology_plugin.core.scoring import (
-    score_slope, score_tpi, score_aspect, score_elevation,
+    score_slope, score_tpi, score_aspect,
     score_water_distance, compute_composite,
 )
 
