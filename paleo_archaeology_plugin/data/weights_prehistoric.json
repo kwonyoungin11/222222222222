@@ -1,0 +1,60 @@
+{
+  "name": "선사시대",
+  "variables": {
+    "slope": {
+      "weight": 0.30,
+      "citation": "Vogel 2016",
+      "doi": "10.1002/gea.21560"
+    },
+    "tpi": {
+      "weight": 0.25,
+      "citation": "Schneider 2017",
+      "doi": "10.1002/arp.1571"
+    },
+    "water_distance": {
+      "weight": 0.20,
+      "citation": "Gyucha 2011",
+      "doi": "10.1002/gea.20348"
+    },
+    "aspect": {
+      "weight": 0.15,
+      "citation": "Legg 2010",
+      "doi": "10.1002/gea.20335"
+    },
+    "elevation": {
+      "weight": 0.10,
+      "citation": "Legg 2010",
+      "doi": "10.1002/gea.20335"
+    }
+  },
+  "bonus": {
+    "nearby_sites": {
+      "max": 15
+    },
+    "soil_suitability": {
+      "max": 10
+    }
+  },
+  "grades": {
+    "1": {
+      "min": 75,
+      "max": 100,
+      "color": "red"
+    },
+    "2": {
+      "min": 55,
+      "max": 75,
+      "color": "orange"
+    },
+    "3": {
+      "min": 35,
+      "max": 55,
+      "color": "yellow"
+    },
+    "4": {
+      "min": 0,
+      "max": 35,
+      "color": "transparent"
+    }
+  }
+}
