@@ -6,6 +6,7 @@ from .algorithms.hydro_analysis import HydroAnalysisAlgorithm
 from .algorithms.mcda_scoring import McdaScoringAlgorithm
 from .algorithms.paleo_restoration import PaleoRestorationAlgorithm
 from .algorithms.citation_matcher import CitationMatcherAlgorithm
+from .algorithms.trench_layout import TrenchLayoutAlgorithm
 
 
 class PaleoArchaeologyProvider(QgsProcessingProvider):
@@ -17,6 +18,7 @@ class PaleoArchaeologyProvider(QgsProcessingProvider):
         self.addAlgorithm(ExternalDataAlgorithm())
         self.addAlgorithm(McdaScoringAlgorithm())
         self.addAlgorithm(CitationMatcherAlgorithm())
+        self.addAlgorithm(TrenchLayoutAlgorithm())
 
     def id(self):
         return 'paleoarchaeology'
