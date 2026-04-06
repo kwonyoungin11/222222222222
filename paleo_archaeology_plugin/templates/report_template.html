@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>{{ project_title }} - 고지형분석 보고서</title>
+<style>
+  :root {
+    --border-color: #d8d8d8;
+    --heading-color: #2e2e2e;
+    --muted-color: #666666;
+    --panel-color: #f7f7f7;
+    --grade-1: #dc1e1e;
+    --grade-2: #ff8c00;
+    --grade-3: #fff4a3;
+    --grade-4: #d0d0d0;
+  }
+
+  body {
+    font-family: '맑은 고딕', 'Malgun Gothic', sans-serif;
+    margin: 32px;
+    line-height: 1.7;
+    color: #1f1f1f;
+  }
+
+  h1 {
+    text-align: center;
+    margin-bottom: 6px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #333333;
+    color: var(--heading-color);
+  }
+
+  h2 {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 4px solid #dc1e1e;
+    color: var(--heading-color);
+  }
+
+  h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #4a4a4a;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+
+  table {
+    width: 100%;
+    margin: 12px 0 18px;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    border: 1px solid var(--border-color);
+    padding: 9px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+
+  th {
+    background: #f2f2f2;
+    font-weight: 700;
+  }
+
+  .meta {
+    margin-bottom: 20px;
+    color: var(--muted-color);
+    text-align: center;
+  }
+
+  .grade-1 {
+    background: var(--grade-1);
+    color: #ffffff;
+  }
+
+  .grade-2 {
+    background: var(--grade-2);
+    color: #ffffff;
+  }
+
+  .grade-3 {
+    background: var(--grade-3);
+  }
+
+  .grade-4 {
+    background: var(--grade-4);
+  }
+
+  .evidence {
+    margin: 14px 0;
+    padding: 14px 16px;
+    border-left: 4px solid #ff8c00;
+    background: var(--panel-color);
+  }
+
+  .citation {
+    margin-top: 6px;
+    font-size: 0.92em;
+    color: var(--muted-color);
+  }
+
+  .footer {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85em;
+    color: #888888;
+  }
+
+  @media print {
+    body {
+      margin: 14mm;
+    }
+  }
+</style>
+</head>
+<body>
+  <h1>{{ project_title }}</h1>
+  <p class="meta">고지형분석 보고서 | 작성일 {{ report_date }}</p>
+
+  <h2>1.조사개요</h2>
+  <table>
+    <tbody>
+      <tr><th>프로젝트명</th><td>{{ project_title }}</td></tr>
+      <tr><th>조사면적</th><td>{{ area_m2 }} m&sup2;</td></tr>
+      <tr><th>좌표계</th><td>{{ crs }}</td></tr>
+      <tr><th>DEM 해상도</th><td>{{ dem_resolution }}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2.분석방법론</h2>
+  <p>다기준의사결정분석(MCDA) 기반으로 지형 변수별 가중치를 적용해 고고학적 가능성을 평가하였다.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>변수명</th>
+        <th>가중치</th>
+        <th>최적 조건</th>
+        <th>출처</th>
+        <th>DOI</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in weights %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.weight_text }}</td>
+        <td>{{ item.optimal }}</td>
+        <td>{{ item.citation or '-' }}</td>
+        <td>{{ item.doi or '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>3.지형분석결과</h2>
+  <p>경사도, TPI, 사면향, 수계 거리 등 지형 요소를 종합 분석하였다. 세부 분포는 개별 래스터 및 도면 산출물을 함께 검토한다.</p>
+
+  {% if alluvial_info %}
+  <h2>4.충적층분포현황</h2>
+  <p>{{ alluvial_info.summary }}</p>
+  <p class="citation">근거: {{ alluvial_info.citation }}{% if alluvial_info.doi %} | doi: {{ alluvial_info.doi }}{% endif %}</p>
+  {% endif %}
+
+  {% if nearby_sites %}
+  <h2>5.주변유적현황</h2>
+  <p>조사구역 반경 {{ search_radius }}m 내 확인된 기존 유적은 총 {{ nearby_sites | length }}건이다.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>유적명</th>
+        <th>시대</th>
+        <th>유형</th>
+        <th>거리(m)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for site in nearby_sites %}
+      <tr>
+        <td>{{ site.name }}</td>
+        <td>{{ site.era }}</td>
+        <td>{{ site.type }}</td>
+        <td>{{ site.distance }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <h2>6.고고학적가능성평가</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>등급</th>
+        <th>점수 범위</th>
+        <th>구역 수</th>
+        <th>평가</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for grade in grades %}
+      <tr class="grade-{{ grade.level }}">
+        <td>{{ grade.level }}등급</td>
+        <td>{{ grade.score_range }}</td>
+        <td>{{ grade.count }}</td>
+        <td>{{ grade.label }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>7.구역별상세근거</h2>
+  {% if evidence %}
+    {% for zone in evidence %}
+    <div class="evidence">
+      <h3>구역 {{ zone.zone_id }} | {{ zone.grade }}등급</h3>
+      <p>
+        평균 경사도 {{ zone.stats_display.mean_slope }},
+        평균 TPI {{ zone.stats_display.mean_tpi }},
+        평균 사면향 {{ zone.stats_display.mean_aspect }},
+        평균 수계거리 {{ zone.stats_display.mean_water_distance }}
+      </p>
+      {% if zone.citations %}
+        {% for cite in zone.citations %}
+        <p><strong>{{ cite.label }}</strong></p>
+        <p>{{ cite.sentence }}</p>
+        <p class="citation">{{ cite.citation }}{% if cite.doi %} | doi: {{ cite.doi }}{% endif %}</p>
+        {% endfor %}
+      {% else %}
+      <p class="citation">매칭된 문헌 근거가 없습니다.</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+  <p>출처 매칭 대상 구역이 없습니다.</p>
+  {% endif %}
+
+  <h2>8.시굴조사의견</h2>
+  <p>1등급 구역 {{ grade1_count }}개소는 시굴조사를 강력 권고하고, 2등급 구역 {{ grade2_count }}개소는 우선 검토 대상으로 판단된다.</p>
+  <p>현재 산정된 트렌치 수는 총 {{ trench_count }}개이다.</p>
+
+  <h2>9.참고문헌</h2>
+  <ul>
+    {% for ref in references %}
+    <li>{{ ref.citation }}{% if ref.doi %} (doi: {{ ref.doi }}){% endif %}</li>
+    {% endfor %}
+  </ul>
+
+  <div class="footer">
+    분석도구: QGIS Processing / GDAL / Jinja2 | 플러그인: 고지형분석 (Paleo-Archaeology)
+  </div>
+</body>
+</html>
