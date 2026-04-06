@@ -1,12 +1,16 @@
 from qgis.core import QgsProcessingProvider
 from .algorithms.dem_preprocessing import DemPreprocessingAlgorithm
+from .algorithms.terrain_analysis import TerrainAnalysisAlgorithm
 from .algorithms.hydro_analysis import HydroAnalysisAlgorithm
+from .algorithms.paleo_restoration import PaleoRestorationAlgorithm
 
 
 class PaleoArchaeologyProvider(QgsProcessingProvider):
     def loadAlgorithms(self):
         self.addAlgorithm(DemPreprocessingAlgorithm())
+        self.addAlgorithm(TerrainAnalysisAlgorithm())
         self.addAlgorithm(HydroAnalysisAlgorithm())
+        self.addAlgorithm(PaleoRestorationAlgorithm())
 
     def id(self):
         return 'paleoarchaeology'
