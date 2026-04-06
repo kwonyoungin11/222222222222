@@ -1,0 +1,18 @@
+[general]
+name=고지형분석 (Paleo-Archaeology)
+qgisMinimumVersion=3.28
+description=문화재 지표조사용 고지형분석 자동화 플러그인
+version=0.1.0
+author=kwonyoungin
+email=
+about=DEM 기반 고지형분석을 통해 유적형성 가능성을 평가하고, 논문 출처 기반의 시굴조사 의견을 자동 생성합니다.
+tracker=
+repository=
+tags=archaeology,paleotopography,gis,cultural heritage
+homepage=
+category=Analysis
+icon=
+experimental=True
+deprecated=False
+changelog=
+    0.1.0 - 초기 버전
