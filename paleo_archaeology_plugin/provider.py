@@ -1,9 +1,10 @@
 from qgis.core import QgsProcessingProvider
+from .algorithms.dem_preprocessing import DemPreprocessingAlgorithm
 
 
 class PaleoArchaeologyProvider(QgsProcessingProvider):
     def loadAlgorithms(self):
-        pass
+        self.addAlgorithm(DemPreprocessingAlgorithm())
 
     def id(self):
         return 'paleoarchaeology'
